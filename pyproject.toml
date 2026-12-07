@@ -1,3 +1,4 @@
+
 [build-system]
 requires = ["setuptools>=68", "wheel"]
 build-backend = "setuptools.build_meta"
@@ -14,62 +15,61 @@ authors = [
 ]
 keywords = [
   "bandit",
-  "security",
-  "static-analysis",
-  "llm",
-  "code-security",
-  "python",
-  "sast",
+"security",
+"static-analysis",
+"llm",
+"code-security",
+"python",
+"sast",
 ]
 classifiers = [
   "Development Status :: 4 - Beta",
-  "Intended Audience :: Developers",
-  "Programming Language :: Python :: 3",
-  "Programming Language :: Python :: 3.10",
-  "Programming Language :: Python :: 3.11",
-  "Programming Language :: Python :: 3.12",
-  "Programming Language :: Python :: 3.13",
-  "Topic :: Security",
-  "Topic :: Software Development :: Quality Assurance",
+"Intended Audience :: Developers",
+"Programming Language :: Python :: 3",
+"Programming Language :: Python :: 3.10",
+"Programming Language :: Python :: 3.11",
+"Programming Language :: Python :: 3.12",
+"Programming Language :: Python :: 3.13",
+"Topic :: Security",
+"Topic :: Software Development :: Quality Assurance",
 ]
 dependencies = [
   "bandit>=1.7,<3",
-  "httpx>=0.27",
-  "rich>=13.0",
-  "tomli>=2.0; python_version < '3.11'",
+"httpx>=0.27",
+"rich>=13.0",
+"tomli>=2.0; python_version < '3.11'",
 ]
 
 [project.optional-dependencies]
 local = [
   "torch",
-  "transformers>=4.45",
-  "accelerate",
-  "huggingface_hub",
-  "bitsandbytes; platform_system != 'Darwin'",  # 4-bit quant, skip on macOS
+"transformers>=4.45",
+"accelerate",
+"huggingface_hub",
+"bitsandbytes; platform_system != 'Darwin'",
 ]
-openai = [
+api = [
   "openai>=1.0",
 ]
 all = [
   "torch",
-  "transformers>=4.45",
-  "accelerate",
-  "huggingface_hub",
-  "bitsandbytes; platform_system != 'Darwin'",
-  "openai>=1.0",
+"transformers>=4.45",
+"accelerate",
+"huggingface_hub",
+"bitsandbytes; platform_system != 'Darwin'",
+"openai>=1.0",
 ]
 dev = [
   "pytest>=8",
-  "build",
-  "twine",
-  "ruff",
+"build",
+"twine",
+"ruff",
 ]
 
 [project.scripts]
 hexward = "hexward.cli:main"
 hx = "hexward.cli:main"
 
-# Registers `bandit -f hexward` (and keep a short alias)
 [project.entry-points."bandit.formatters"]
 hexward = "hexward.bandit_formatter:report"
 aegis = "hexward.bandit_formatter:report"
